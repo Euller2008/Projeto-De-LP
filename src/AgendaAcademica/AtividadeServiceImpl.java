@@ -10,6 +10,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Comparator;
 
 public class AtividadeServiceImpl implements AtividadeService {
     private final List<Atividades> atividades = new ArrayList<>();
@@ -99,5 +100,24 @@ public class AtividadeServiceImpl implements AtividadeService {
                 }
             }
         }
+    }
+    @Override
+    public List<Atividades> listarOrdenadasPorData() {
+        List<Atividades> ordenadas = new ArrayList<>(atividades);
+        ordenadas.sort(Comparator.comparing(Atividades::getDataEntrega));
+        return ordenadas;
+    }
+    @Override
+    public void editar(String titulo, String novaMateria, LocalDate novaData)
+            throws AtividadeNaoEncontradaException, AtividadeDuplicadaException {
+        Atividades atividade = buscarPorTitulo(titulo);
+        Atividades novaVersao = new Atividades(atividade.getTitulo(), novaMateria, novaData);
+
+        if (!novaVersao.equals(atividade) && atividades.contains(novaVersao)) {
+            throw new AtividadeDuplicadaException("Já existe uma atividade igual com esses dados: " + titulo);
+        }
+
+        atividade.setMateria(novaMateria);
+        atividade.setDataEntrega(novaData);
     }
 }

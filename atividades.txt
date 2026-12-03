@@ -1,0 +1,6 @@
+Entregar projeto final de LP;Linguagem de Programação;2026-12-07;false
+Lista de exercícios 5;Cálculo 1;2026-12-10;false
+Relatório do laboratório;Física Experimental;2026-12-15;false
+Seminário de apresentação;Engenharia de Software;2026-12-20;false
+Lista de exercícios 4;Cálculo 1;2026-12-02;false
+Resumo do capítulo 3;Estruturas de Dados;2026-12-01;true

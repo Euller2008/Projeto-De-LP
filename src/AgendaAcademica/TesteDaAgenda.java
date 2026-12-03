@@ -30,6 +30,8 @@ public class TesteDaAgenda {
             System.out.println("5 - Marcar como concluída");
             System.out.println("6 - Remover atividade");
             System.out.println("7 - Salvar dados");
+            System.out.println("8 - Listar por data de entrega");
+            System.out.println("9 - Editar atividade");
             System.out.println("0 - Sair");
             System.out.print("Escolha: ");
 
@@ -47,6 +49,8 @@ public class TesteDaAgenda {
                 case 5 -> concluir(service, scanner);
                 case 6 -> remover(service, scanner);
                 case 7 -> salvar(service);
+                case 8 -> exibir(service.listarOrdenadasPorData());
+                case 9 -> editar(service, scanner);
                 case 0 -> {
                     salvar(service);
                     System.out.println("Até logo!");
@@ -117,6 +121,29 @@ public class TesteDaAgenda {
             service.remover(scanner.nextLine());
             System.out.println("Atividade removida!");
         } catch (AtividadeNaoEncontradaException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+    private static void editar(AtividadeService service, Scanner scanner) {
+        System.out.print("Título da atividade a editar: ");
+        String titulo = scanner.nextLine();
+        System.out.print("Nova matéria: ");
+        String materia = scanner.nextLine();
+
+        if (materia.isBlank()) {
+            System.out.println("A matéria não pode ficar em branco.");
+            return;
+        }
+
+        System.out.print("Nova data de entrega (dd/MM/yyyy): ");
+
+        try {
+            LocalDate data = LocalDate.parse(scanner.nextLine(), FORMATO);
+            service.editar(titulo, materia, data);
+            System.out.println("Atividade atualizada!");
+        } catch (DateTimeParseException e) {
+            System.out.println("Data inválida. Use o formato dd/MM/yyyy.");
+        } catch (AtividadeNaoEncontradaException | AtividadeDuplicadaException e) {
             System.out.println(e.getMessage());
         }
     }
